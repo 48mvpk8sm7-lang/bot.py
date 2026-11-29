@@ -6,7 +6,7 @@ from aiogram import Bot, Dispatcher, F
 from aiogram.types import Message, PreCheckoutQuery, LabeledPrice, SuccessfulPayment
 
 # --- ВПИСАНО ---
-BOT_TOKEN = 8934343911:AAHXb-l1Baqmrupv4H_SpKjZqBWTIooUDiE
+BOT_TOKEN = "8934343911:AAHXb-l1Baqmrupv4H_SpKjZqBWTIooUDiE"
 OWNER_ID = 5391017488
 # -----------------------------
 
