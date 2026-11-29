@@ -1,5 +1,6 @@
 import asyncio
 import logging
+import os
 from aiogram import Bot, Dispatcher, F
 from aiogram.types import Message, PreCheckoutQuery, LabeledPrice, SuccessfulPayment
 from aiogram.webhook.aiohttp_server import SimpleRequestHandler, setup_application
@@ -48,14 +49,17 @@ async def on_startup(app: web.Application):
 def main():
     app = web.Application()
     
-    # Правильная передача on_startup
+    # Привязываем функцию запуска к приложению
     app.on_startup.append(on_startup)
     
     webhook_requests_handler = SimpleRequestHandler(dispatcher=dp, bot=bot)
     webhook_requests_handler.register(app, path="/webhook")
     setup_application(app, dp, bot=bot)
     
-    web.run_app(app, host="0.0.0.0", port=8080)
+    # Render автоматически подставит нужный порт, 
+    # но мы дадим дефолтный 8080 на случай сбоя
+    port = int(os.environ.get("PORT", 8080))
+    web.run_app(app, host="0.0.0.0", port=port)
 
 if __name__ == "__main__":
     main()
