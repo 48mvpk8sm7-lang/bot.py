@@ -49,9 +49,10 @@ def main():
     app = web.Application()
     webhook_requests_handler = SimpleRequestHandler(dispatcher=dp, bot=bot)
     webhook_requests_handler.register(app, path="/webhook")
-    setup_application(app, dp, bot=bot)
     
-    # Запуск на порту 8080 (для Render) или через WSGI (для PythonAnywhere)
+    # Вот здесь добавлен on_startup
+    setup_application(app, dp, bot=bot, on_startup=on_startup)
+    
     web.run_app(app, host="0.0.0.0", port=8080)
 
 if __name__ == "__main__":
