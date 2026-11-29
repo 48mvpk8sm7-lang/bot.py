@@ -47,11 +47,13 @@ async def on_startup(app: web.Application):
 
 def main():
     app = web.Application()
+    
+    # Правильная передача on_startup
+    app.on_startup.append(on_startup)
+    
     webhook_requests_handler = SimpleRequestHandler(dispatcher=dp, bot=bot)
     webhook_requests_handler.register(app, path="/webhook")
-    
-    # Вот здесь добавлен on_startup
-    setup_application(app, dp, bot=bot, on_startup=on_startup)
+    setup_application(app, dp, bot=bot)
     
     web.run_app(app, host="0.0.0.0", port=8080)
 
