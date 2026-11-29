@@ -1,15 +1,11 @@
 import asyncio
 import logging
-import os
 from aiogram import Bot, Dispatcher, F
 from aiogram.types import Message, PreCheckoutQuery, LabeledPrice, SuccessfulPayment
-from aiogram.webhook.aiohttp_server import SimpleRequestHandler, setup_application
-from aiohttp import web
 
 # --- ВПИСАНО ---
 BOT_TOKEN = "8934343911:AAEeZjlx0vi21dzr3gTWllLnfTE_nGYkDQ"
 OWNER_ID = 5391017488
-WEBHOOK_HOST = "https://bot-py-skvh.onrender.com"  # Без слэша на конце
 # -----------------------------
 
 logging.basicConfig(level=logging.INFO)
@@ -41,25 +37,9 @@ async def on_paid(m: Message):
     )
     await m.answer("Спасибо! Активация в течение 24ч.")
 
-async def on_startup(app: web.Application):
-    webhook_url = f"{WEBHOOK_HOST}/webhook"
-    await bot.set_webhook(webhook_url)
-    print(f"Webhook установлен: {webhook_url}")
-
-def main():
-    app = web.Application()
-    
-    # Привязываем функцию запуска к приложению
-    app.on_startup.append(on_startup)
-    
-    webhook_requests_handler = SimpleRequestHandler(dispatcher=dp, bot=bot)
-    webhook_requests_handler.register(app, path="/webhook")
-    setup_application(app, dp, bot=bot)
-    
-    # Render автоматически подставит нужный порт, 
-    # но мы дадим дефолтный 8080 на случай сбоя
-    port = int(os.environ.get("PORT", 8080))
-    web.run_app(app, host="0.0.0.0", port=port)
+async def main():
+    print("Бот запущен и слушает Telegram...")
+    await dp.start_polling(bot)
 
 if __name__ == "__main__":
-    main()
+    asyncio.run(main())
