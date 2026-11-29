@@ -1,10 +1,12 @@
 import asyncio
 import logging
+import os
+from aiohttp import web
 from aiogram import Bot, Dispatcher, F
 from aiogram.types import Message, PreCheckoutQuery, LabeledPrice, SuccessfulPayment
 
 # --- ВПИСАНО ---
-BOT_TOKEN = "8934343911:AAHXb-l1Baqmrupv4H_SpKjZqBWTIooUDiE"
+BOT_TOKEN = "ТВОЙ_АКТУАЛЬНЫЙ_ТОКЕН" 
 OWNER_ID = 5391017488
 # -----------------------------
 
@@ -37,7 +39,22 @@ async def on_paid(m: Message):
     )
     await m.answer("Спасибо! Активация в течение 24ч.")
 
+# --- ЗАГЛУШКА ДЛЯ RENDER (чтобы он не убивал бота) ---
+async def handle(request):
+    return web.Response(text="Bot is running")
+
+async def start_web_server():
+    app = web.Application()
+    app.router.add_get('/', handle)
+    runner = web.AppRunner(app)
+    await runner.setup()
+    site = web.TCPSite(runner, '0.0.0.0', int(os.environ.get("PORT", 8080)))
+    await site.start()
+    print("Веб-сервер запущен на порту", os.environ.get("PORT", 8080))
+
 async def main():
+    # Запускаем веб-сервер и бота одновременно
+    await start_web_server()
     print("Бот запущен и слушает Telegram...")
     await dp.start_polling(bot)
 
