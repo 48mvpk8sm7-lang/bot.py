@@ -8,7 +8,7 @@ from aiohttp import web
 # --- ВПИСАНО ---
 BOT_TOKEN = "8934343911:AAEeZjlx0vi21dzr3gTWllLnfTE_nGYkDQ"
 OWNER_ID = 5391017488
-WEBHOOK_HOST = "https://твой_ник.pythonanywhere.com"  # Без слэша на конце
+WEBHOOK_HOST = "https://bot-py-skvh.onrender.com"  # Без слэша на конце
 # -----------------------------
 
 logging.basicConfig(level=logging.INFO)
